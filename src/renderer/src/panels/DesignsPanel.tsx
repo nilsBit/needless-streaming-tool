@@ -18,8 +18,10 @@ interface ActiveVote {
 const DURATIONS = [[30, '30 Sekunden'], [60, '60 Sekunden'], [120, '2 Minuten'], [300, '5 Minuten']] as const;
 
 // "Abstimmung" on "Im Stream": collect proposals, let the chat vote. The card
-// holds the field and the start button; the collected and finished proposals
-// sit behind "Vorschläge verwalten".
+// holds the field, the proposals up for vote as chips and the start button;
+// marking them decided and the finished ones sit behind "Vorschläge verwalten".
+const CHIPS_ON_CARD = 8;
+
 export default function DesignsPanel() {
   const { toast } = useToast();
   const { data: designs, loading, refetch } = useApi<Design[]>('/designs');
@@ -121,6 +123,20 @@ export default function DesignsPanel() {
         />
         <button type="button" className="card-secondary" onClick={addDesign} disabled={!title.trim()}>Hinzufügen</button>
       </div>
+      {active.length > 0 && (
+        // What goes into the vote, numbered as chat will vote for it (!vote 1).
+        <div className="chip-list">
+          {active.slice(0, CHIPS_ON_CARD).map((d, i) => (
+            <span key={d.id} className="chip">
+              <span className="vote-number">{i + 1}</span>{d.title}
+              <button type="button" className="chip-x" aria-label={`${d.title} löschen`} title="Löschen" onClick={() => deleteDesign(d.id)}>×</button>
+            </span>
+          ))}
+          {active.length > CHIPS_ON_CARD && (
+            <button type="button" className="card-link" onClick={() => setManaging(true)}>+{active.length - CHIPS_ON_CARD} weitere</button>
+          )}
+        </div>
+      )}
       <div className="card-row">
         <select className="card-select" aria-label="Dauer" value={voteDuration} onChange={(e) => setVoteDuration(Number(e.target.value))}>
           {DURATIONS.map(([s, label]) => <option key={s} value={s}>{label}</option>)}
