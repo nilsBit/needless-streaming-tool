@@ -159,6 +159,48 @@ braucht den Bot.
 
 ## Wo wir stehen geblieben sind
 
+**Hier aufgehört (29.11. abends, unter Windows)** – alles gepusht
+
+- **Nachgetragen seit dem 16.10.:** Chat-Befehle auf jeder Karte unter „Im
+  Stream“, `!vote` auch mit Nummer (`1ee2ac7`); der Bot meldet Start/Ende einer
+  Abstimmung, das Ergebnis des Glücksrads und „Ziel geschafft/nicht geschafft“
+  selbst im Chat (`b4c149e`); `!abstimmung` ohne Zusatz antwortet mit einem
+  Beispiel („Pizza Burger“), dazu `ende` und `stand` (`34eafcd`).
+- **1.0.7 und 1.0.8 wurden nie veröffentlicht** – nur die Versions-Commits,
+  keine Tags; auf GitHub stand 1.0.6. Nils' installierte App war eine selbst
+  gebaute 1.0.7. Heute **1.0.9** getaggt und veröffentlicht (`bdb97a0`), Nils
+  hat sie über „Jetzt neu starten“ installiert – das Auto-Update klappt.
+  Merke: nach `npm version` auch `git push --follow-tags`, sonst baut nichts.
+- **Dependabot:** PR mit den 4 Produktiv-Paketen (better-sqlite3 13.2.0,
+  electron-updater 6.8.11, express 4.22.3, ws 8.23.0) in einer eigenen
+  Arbeitskopie geprüft und gemergt (`995d42a`). `npm audit fix` schließt
+  body-parser (hoch) und qs (mittel) (`21f0461`) und hebt nebenbei
+  Entwicklungswerkzeuge innerhalb ihrer Versionen, darunter **Electron 44.5.1 →
+  44.11.6**. Der erste Testlauf danach hatte 20 rote Tests (frisch geladenes
+  Electron), drei Läufe danach grün – Ursache unklar, im Auge behalten.
+- **Bewusst offen:** der Dependabot-PR mit 20 Entwicklungswerkzeugen – er
+  bündelt Electron 45, React 19, TypeScript 7, Vite 8, Vitest 5 und ESLint 10.
+  So nicht mergen; die großen Sprünge einzeln angehen. Die restlichen
+  `npm audit`-Meldungen (tinypool, @vitest/mocker, minimatch) hängen nur daran.
+- **Glücksrad-Karte zeigt die Themen:** Nils: „wenn ich mehrere themen habe
+  … sehe ich die nicht. also ich muss erst auf themen verwalten gehen“. Die
+  offenen Themen stehen jetzt als Chips auf der Karte (höchstens 8, dann
+  „+N weitere“), das zuletzt gezogene hervorgehoben, × löscht eins.
+  Erledigt-Markieren und der Name des Rads bleiben im Dialog. Gegen Nils'
+  laufende App angesehen (Vite + Chrome, nur gelesen).
+- Tests: 560 grün, Typecheck und Lint sauber.
+- **Was noch zu tun ist:**
+  1. Nils: im nächsten Stream `!abstimmung`, `!vote 1` und die Chat-Meldungen
+     (Rad, Ziel) live ansehen; dabei „Overlays & Alerts“ und die Belohnungen
+     abnehmen, danach Issue #29 schließen.
+  2. Nils: nächstes Release (1.0.10) mit Glücksrad-Chips, Paket-Updates und
+     Electron 44.11.6 – vorher einmal `npm run dev` und schauen, ob die App
+     normal hochkommt.
+  3. Dependabot-PR der Entwicklungswerkzeuge schließen, die großen Sprünge
+     einzeln (zuerst Vitest/Vite, dann React 19, Electron 45 zuletzt).
+  4. Später: Baustein „Quelle kurz einblenden“; nächster Bereich auf der
+     Leinwand („Nach dem Stream“ oder „Einstellungen“).
+
 **Hier aufgehört (15.10., unter Windows)** – alles gepusht
 
 - **Belohnungen als Kacheln** (`da45aee`, `6180f8e`): Nils fand die Übersicht
