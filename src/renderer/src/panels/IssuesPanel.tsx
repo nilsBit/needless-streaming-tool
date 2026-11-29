@@ -6,9 +6,11 @@ import { useToast } from '../contexts/ToastContext';
 import { useCountdown } from '../hooks/useCountdown';
 import Dialog from '../components/ux/Dialog';
 
-// The Lucky Wheel card on "Im Stream": one field, one button, one line of
-// state. Everything else — the open and fixed Issues, the wheel's name in the
-// overlay — sits behind "Themen verwalten" in a dialog.
+// The Lucky Wheel card on "Im Stream": one field, the open Issues as chips, one
+// button, one line of state. Marking Issues done, the fixed ones and the wheel's
+// name in the overlay sit behind "Themen verwalten" in a dialog.
+const CHIPS_ON_CARD = 8;
+
 export default function IssuesPanel() {
   const { toast } = useToast();
   const { data: issues, loading, refetch } = useApi<Issue[]>('/issues');
@@ -89,6 +91,20 @@ export default function IssuesPanel() {
         />
         <button type="button" className="card-secondary" onClick={addIssue} disabled={!newIssue.trim()}>Hinzufügen</button>
       </div>
+      {open.length > 0 && (
+        // What is in the wheel, readable without opening the dialog.
+        <div className="chip-list">
+          {open.slice(0, CHIPS_ON_CARD).map((issue) => (
+            <span key={issue.id} className={`chip${winner?.id === issue.id && !spinning ? ' chip-on' : ''}`}>
+              {issue.title}
+              <button type="button" className="chip-x" aria-label={`${issue.title} löschen`} title="Löschen" onClick={() => deleteIssue(issue.id)}>×</button>
+            </span>
+          ))}
+          {open.length > CHIPS_ON_CARD && (
+            <button type="button" className="card-link" onClick={() => setManaging(true)}>+{open.length - CHIPS_ON_CARD} weitere</button>
+          )}
+        </div>
+      )}
       <button type="button" className="card-primary" data-quest-target="spin" onClick={spin} disabled={spinning || open.length === 0 || cooldown > 0}>
         {spinLabel}
       </button>
