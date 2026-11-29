@@ -188,6 +188,10 @@ braucht den Bot.
   „+N weitere“), das zuletzt gezogene hervorgehoben, × löscht eins.
   Erledigt-Markieren und der Name des Rads bleiben im Dialog. Gegen Nils'
   laufende App angesehen (Vite + Chrome, nur gelesen).
+- **Abstimmungs-Karte genauso:** Nils: „bei abstimmungen brauche ich das auch
+  noch“. Die Vorschläge stehen als Chips auf der Karte, nummeriert wie der
+  Chat abstimmt (`!vote 1`), × löscht einen. Lokaler Installer (noch 1.0.9
+  benannt) mit beiden Karten gebaut, zum Ansehen.
 - Tests: 560 grün, Typecheck und Lint sauber.
 - **Was noch zu tun ist:**
   1. Nils: im nächsten Stream `!abstimmung`, `!vote 1` und die Chat-Meldungen
