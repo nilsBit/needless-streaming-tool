@@ -27,7 +27,31 @@ export function getBotStatus(): { connected: boolean; channel: string | null; er
   return { connected, channel: config?.channel || null, error: connected ? null : (botTokenProblem() ?? lastError) };
 }
 
-export async function connectBot(): Promise<boolean> {
+/**
+ * Ends a client for good: no events reach the tool any more and tmi.js stops
+ * reconnecting on its own. A client left running heard every chat line next
+ * to the new one — every command counted and answered twice (06.12.).
+ */
+async function dropClient(): Promise<void> {
+  const old = client;
+  client = null;
+  connected = false;
+  if (!old) return;
+  old.removeAllListeners();
+  (old as unknown as { reconnect: boolean }).reconnect = false;
+  // Rejects when the socket is not open (a client still trying) — it is ended all the same.
+  await old.disconnect().catch(() => null);
+}
+
+/** A connect still under way: a second call waits for it instead of opening a second connection. */
+let connecting: Promise<boolean> | null = null;
+
+export function connectBot(): Promise<boolean> {
+  connecting ??= openConnection().finally(() => { connecting = null; });
+  return connecting;
+}
+
+async function openConnection(): Promise<boolean> {
   await loadBotToken();
   const config = getBotConfig();
   if (!config) {
@@ -43,6 +67,7 @@ export async function connectBot(): Promise<boolean> {
     console.log('[Bot] Already connected');
     return true;
   }
+  await dropClient();
 
   client = new tmi.Client({
     options: { debug: false },
@@ -84,7 +109,8 @@ export async function connectBot(): Promise<boolean> {
     return true;
   } catch (err) {
     console.error('[Bot] Connection failed:', err);
-    connected = false;
+    // Left alone, the failed client would go on trying and connect later, unseen.
+    await dropClient();
     const text = String(err);
     lastError = /authentication|login/i.test(text)
       ? 'Twitch hat die Anmeldung abgelehnt – der Token ist abgelaufen oder ungültig. Einmal neu mit Twitch anmelden.'
@@ -106,10 +132,9 @@ setChatSender(sayInChat);
 export async function disconnectBot(): Promise<void> {
   disconnectEventSub();
   if (reminderTimer) { clearInterval(reminderTimer); reminderTimer = null; }
-  if (client && connected) {
-    await client.disconnect();
-    connected = false;
-    client = null;
+  const was = connected;
+  await dropClient();
+  if (was) {
     broadcast('bot-status', { connected: false, channel: null });
     console.log('[Bot] Disconnected');
   }
