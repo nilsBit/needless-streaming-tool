@@ -44,9 +44,12 @@
       font-family: var(--font-display);
       font-weight: 600;
       font-size: 0.933rem;
-      color: var(--art);
+      /* A dark Twitch colour (pure blue, say) would vanish on the dark panel —
+         mixed with the text colour it stays the viewer's hue but readable. */
+      color: color-mix(in srgb, var(--user-color, var(--art)) 70%, var(--color-text));
       line-height: 1.2;
     }
+    .chat-line.bot .chat-user { color: var(--art); }
 
     .chat-text {
       font-size: 1rem;
@@ -88,6 +91,16 @@
     const list = document.getElementById('chat-lines');
     const empty = document.getElementById('chat-empty');
 
+    // Each viewer gets their own name colour: the one they chose on Twitch, or —
+    // without one — a hue that always comes out the same for the same login.
+    const TWITCH_COLOR = /^#[0-9a-f]{6}$/i;
+    function userColor(line) {
+      if (line.color && TWITCH_COLOR.test(line.color)) return line.color;
+      let hash = 0;
+      for (const ch of line.login || line.user) hash = (hash * 31 + ch.codePointAt(0)) >>> 0;
+      return `hsl(${hash % 360} 65% 62%)`;
+    }
+
     // Text goes in as text, never as HTML — this is what anyone in chat can type.
     function lineElement(line) {
       const li = document.createElement('li');
@@ -97,6 +110,7 @@
       const user = document.createElement('span');
       user.className = 'chat-user';
       user.textContent = line.user;
+      if (!line.bot) user.style.setProperty('--user-color', userColor(line));
 
       const text = document.createElement('span');
       text.className = 'chat-text';
