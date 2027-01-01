@@ -4,6 +4,7 @@ import { startServer } from '../server/index';
 import { deleteConnectionFile } from '../server/connection-file';
 import { syncFromRemote, syncToRemoteOnQuit } from '../server/sync';
 import { createTray } from './tray';
+import { registerDeathHotkeys } from './death-hotkey';
 import { startUpdates } from './auto-update';
 
 let mainWindow: BrowserWindow | null = null;
@@ -124,6 +125,7 @@ app.whenReady().then(async () => {
   const serverResult = await startServer();
   apiToken = serverResult.token;
   appPort = serverResult.port;
+  registerDeathHotkeys();
   createWindow();
 
   // Check for updates after a short delay (let UI render first)

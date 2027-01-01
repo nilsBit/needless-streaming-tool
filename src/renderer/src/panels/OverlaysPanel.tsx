@@ -54,7 +54,7 @@ interface Leaderboard { title: string }
 
 const GROUP_ORDER = ['always', 'join', 'today', 'rewards', 'alerts', 'custom'];
 const ICONS: Record<string, string> = {
-  character: '📖', chat: '💬', song: '🎵', roulette: '🎡', poll: '🗳️', progress: '📈', challenge: '🎯',
+  character: '📖', chat: '💬', song: '🎵', roulette: '🎡', poll: '🗳️', progress: '📈', challenge: '🎯', deaths: '💀',
   milestone: '🎉', 'reward-leaderboard': '🏆', 'reward-rankchange': '⬆️', alerts: '🔔',
 };
 // Overlays a test event exists for (POST /api/actions/overlay-test/<name>).

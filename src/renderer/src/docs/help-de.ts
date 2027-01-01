@@ -62,7 +62,7 @@ Links stehen die Bereiche nach Situation: **Im Stream** (alles, was du live ausl
 | Projekt → Statistiken, Nach dem Stream → Statistik | Nach dem Stream → Auswertung |
 | Live → Reward Stats | Nach dem Stream → Kanalpunkte |
 | Settings → Verbindungen / App / Daten & API | Einstellungen → Verbindungen / Programm / Daten |
-| Hotkeys | entfallen – dafür gibt es das Stream Deck |
+| Hotkeys | entfallen – dafür gibt es das Stream Deck (nur der Deathcounter hat einen: F9) |
 
 Die Kästen lassen sich nicht mehr verschieben, anpinnen oder ausblenden — jedes Panel hat genau einen Ort. Welcher Bereich und welches Thema zuletzt offen waren, merkt sich das Tool.
 
@@ -339,6 +339,7 @@ Alle Zahlen und den Namen der Währung stellst du unter **Verdienen → Einstell
 | Overlay | URL | Beschreibung |
 |---------|-----|-------------|
 | Projekt | /overlay/progress/index.html | Woran gerade gearbeitet wird, der Stand und der wievielte Stream; „Fertig!“ beim Abschließen |
+| Tode | /overlay/deaths/index.html | Deathcounter: **F9** zählt einen Tod dazu, **Umschalt+F9** nimmt einen zurück – auch während das Spiel im Vordergrund ist. Der Stand bleibt gespeichert |
 | Milestone | /overlay/milestone/index.html | Achievement-Benachrichtigungen |
 | Alerts | /overlay/alerts/index.html | Follower, Abos, Geschenk-Abos, Raids, Bits, Kanalpunkte |
 | Song | /overlay/song/index.html | Aktueller Song |

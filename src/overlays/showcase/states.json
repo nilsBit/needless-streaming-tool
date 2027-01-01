@@ -85,6 +85,15 @@
         "closed": { "events": [{ "afterMs": 0, "event": "poll-update", "data": { "title": "Wohin geht Aldric?", "options": [{ "label": "Zur Arche", "votes": 12 }, { "label": "In die Unterstadt", "votes": 8 }, { "label": "Zum Zirkel", "votes": 15 }] } }, { "afterMs": 300, "event": "poll-close", "data": {} }], "freezeAfterMs": 1200 }
       }
     },
+    "deaths": {
+      "size": { "width": 260, "height": 90 },
+      "actions": [
+        { "label": "Noch ein Tod", "events": [{ "event": "deaths-changed", "data": { "count": 43 } }] }
+      ],
+      "states": {
+        "counting": { "public": { "/public/deaths": { "count": 42 } }, "freezeAfterMs": 1000 }
+      }
+    },
     "progress": {
       "size": {"width": 420, "height": 160},
       "actions": [

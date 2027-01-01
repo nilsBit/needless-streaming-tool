@@ -75,6 +75,7 @@ const META: Record<string, { label: string; sentence: string; group: CatalogGrou
   poll: { label: 'Abstimmung', sentence: 'Vorschläge, Balken und am Ende das Ergebnis.', group: 'join', preview: 'open' },
   progress: { label: 'Projekt', sentence: 'Woran du gerade arbeitest, wie weit es ist und der wievielte Stream daran.', group: 'today', preview: 'steps' },
   challenge: { label: 'Ziel für heute', sentence: 'Dein Ziel mit laufender Uhr.', group: 'today', preview: 'running' },
+  deaths: { label: 'Tode', sentence: 'Zählt deine Tode: F9 zählt hoch, Umschalt+F9 nimmt einen zurück.', group: 'today', preview: 'counting' },
   milestone: { label: 'Meilenstein', sentence: 'Feiert einen abgehakten Meilenstein groß, über allem anderen.', group: 'today', preview: 'major' },
   'reward-leaderboard': { label: 'Bestenliste', sentence: 'Blendet bei jeder Einlösung die Top 3 der betroffenen Liste ein – eine Adresse für alle Listen.', group: 'rewards', preview: 'top-three' },
   'reward-rankchange': { label: 'Rangwechsel', sentence: 'Meldet, wenn jemand in einer Bestenliste aufsteigt – eine Adresse für alle Listen.', group: 'rewards', preview: 'overtake' },

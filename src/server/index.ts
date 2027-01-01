@@ -18,6 +18,8 @@ import authRouter from './api/auth';
 import votingRouter from './api/voting';
 import projectsRouter from './api/projects';
 import { publicProject } from './projects';
+import deathsRouter from './api/deaths';
+import { deathCount } from './deaths';
 import clipsRouter, { clipTagsRouter } from './api/clips';
 import setupRouter from './api/setup';
 import { allowedOrigin } from './origins';
@@ -166,6 +168,7 @@ export function createApp(): express.Express {
   app.use('/api/auth', authRouter);
   app.use('/api/voting', votingRouter);
   app.use('/api/projects', projectsRouter);
+  app.use('/api/deaths', deathsRouter);
   app.use('/api/clips', clipsRouter);
   // Read by the Stream Deck key "Moment merken" for its tag choice.
   app.use('/api/clip-tags', clipTagsRouter);
@@ -229,6 +232,10 @@ export function createApp(): express.Express {
   // The project overlay: only the project being worked on.
   app.get('/public/project', (_req, res) => {
     res.json(publicProject());
+  });
+
+  app.get('/public/deaths', (_req, res) => {
+    res.json({ count: deathCount() });
   });
 
   // The vote that is running, for an overlay that loads in the middle of it.

@@ -62,7 +62,7 @@ describe('overlay config after the Lexikon migration', () => {
    */
   it('has every overlay on the shared boot script and stylesheet', async () => {
     const names = [
-      'alerts', 'challenge', 'character', 'milestone', 'poll', 'progress',
+      'alerts', 'challenge', 'character', 'deaths', 'milestone', 'poll', 'progress',
       'reward-leaderboard', 'reward-rankchange', 'roulette', 'song',
       'chat', 'start', 'pause', 'end', '_template',
     ];
@@ -83,7 +83,7 @@ describe('overlay config after the Lexikon migration', () => {
    */
   it('sizes every overlay relative to the one setting, never in px', async () => {
     const names = [
-      'alerts', 'challenge', 'character', 'milestone', 'poll', 'progress',
+      'alerts', 'challenge', 'character', 'deaths', 'milestone', 'poll', 'progress',
       'reward-leaderboard', 'reward-rankchange', 'roulette', 'song',
       'chat', 'start', 'pause', 'end', '_template',
     ];
@@ -124,7 +124,7 @@ describe('overlay config after the Lexikon migration', () => {
    */
   it('has every overlay reconnect after the server restarts', async () => {
     const names = [
-      'alerts', 'challenge', 'character', 'milestone', 'poll', 'progress',
+      'alerts', 'challenge', 'character', 'deaths', 'milestone', 'poll', 'progress',
       'reward-leaderboard', 'reward-rankchange', 'roulette', 'song',
       'chat', 'start', 'pause', 'end', '_template',
     ];

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Tode – OBS Overlay</title>
+  <link rel="stylesheet" href="/overlay/lexikon.css">
+  <style>
+    .card {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .count {
+      font-size: 2.2rem;
+      color: var(--art);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="card lex lex-schlank">
+    <span>Tode</span>
+    <span class="count lex-title" id="count">0</span>
+  </div>
+  <script src="/overlay/boot.js" data-overlay="deaths"></script>
+  <script>
+    var countEl = document.getElementById('count');
+
+    function show(data) {
+      if (data) countEl.textContent = data.count;
+    }
+
+    function load() {
+      fetch(`${window.__overlayOrigin}/public/deaths`)
+        .then(function (r) { return r.json(); })
+        .then(show)
+        .catch(function () {});
+    }
+
+    var ws;
+    function connectWS() {
+      ws = new WebSocket(`${window.__overlayWs}?overlay=1`);
+      ws.onopen = load;
+      ws.onmessage = function (msg) {
+        try {
+          var parsed = JSON.parse(msg.data);
+          if (parsed.event === 'deaths-changed') show(parsed.data);
+          if (parsed.event === 'overlay-config' && window.__applyOverlayConfig) window.__applyOverlayConfig(parsed.data);
+        } catch (e) {}
+      };
+      ws.onclose = function () { setTimeout(connectWS, 2000); };
+      ws.onerror = function () { ws.close(); };
+    }
+    connectWS();
+  </script>
+</body>
+</html>
