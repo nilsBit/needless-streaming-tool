@@ -5,10 +5,14 @@
   <title>Tode – OBS Overlay</title>
   <link rel="stylesheet" href="/overlay/lexikon.css">
   <style>
+    /* Fills its source both ways: the size set in OBS is the size on screen. */
     .card {
-      display: inline-flex;
-      align-items: baseline;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 14px;
+      height: 100vh;
+      padding-block: 0;
     }
     .count {
       font-size: 1.333rem;

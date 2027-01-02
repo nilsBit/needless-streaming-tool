@@ -86,7 +86,7 @@
       }
     },
     "deaths": {
-      "size": { "width": 260, "height": 90 },
+      "size": { "width": 260, "height": 50 },
       "actions": [
         { "label": "Noch ein Tod", "events": [{ "event": "deaths-changed", "data": { "count": 43 } }] }
       ],
