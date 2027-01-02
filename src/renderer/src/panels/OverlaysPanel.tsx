@@ -12,6 +12,7 @@ import { useFeatures } from '../contexts/FeaturesContext';
 import type { FeatureKey } from '../../../shared/features';
 import type { Milestone } from '../../../shared/types';
 import OverlayPreview from '../components/overlays/OverlayPreview';
+import DeathCounter from '../components/overlays/DeathCounter';
 import OverlayLook from '../components/overlays/OverlayLook';
 import AppearancePanel, { styleName } from './AppearancePanel';
 import AlertSettings from '../components/AlertSettings';
@@ -297,6 +298,7 @@ export default function OverlaysPanel() {
               <span className="dialog-hint">{entry.previewState ? 'Vorschau mit Beispieldaten' : 'Ein eigenes Overlay zeigt sich so, wie es gerade in OBS steht.'}</span>
             </div>
             <div className="ovl-open-rows">
+              {entry.name === 'deaths' && <DeathCounter />}
               {content && (
                 <div className="chat-box-row">
                   <div className="ovl-box-text"><b>{content.t}</b><span>{content.d}</span></div>

@@ -339,7 +339,7 @@ Alle Zahlen und den Namen der Währung stellst du unter **Verdienen → Einstell
 | Overlay | URL | Beschreibung |
 |---------|-----|-------------|
 | Projekt | /overlay/progress/index.html | Woran gerade gearbeitet wird, der Stand und der wievielte Stream; „Fertig!“ beim Abschließen |
-| Tode | /overlay/deaths/index.html | Deathcounter: **F9** zählt einen Tod dazu, **Umschalt+F9** nimmt einen zurück – auch während das Spiel im Vordergrund ist. Der Stand bleibt gespeichert |
+| Tode | /overlay/deaths/index.html | Deathcounter: **F9** zählt einen Tod dazu, **Umschalt+F9** nimmt einen zurück – auch während das Spiel im Vordergrund ist. Der Stand bleibt gespeichert; unter „Bearbeiten“ stehen dafür auch **−**, **+** und **Auf 0 setzen** |
 | Milestone | /overlay/milestone/index.html | Achievement-Benachrichtigungen |
 | Alerts | /overlay/alerts/index.html | Follower, Abos, Geschenk-Abos, Raids, Bits, Kanalpunkte |
 | Song | /overlay/song/index.html | Aktueller Song |

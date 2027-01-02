@@ -36,4 +36,16 @@ describe('death counter', () => {
     await count(undefined).expect(400);
     expect(await shown()).toBe(before);
   });
+
+  it('goes back to zero on a reset and counts on from there', async () => {
+    const auth = { Authorization: `Bearer ${token}` };
+    await count(1).expect(200);
+    await count(1).expect(200);
+    expect((await request(app).get('/api/deaths').set(auth).expect(200)).body.count).toBe(await shown());
+
+    expect((await request(app).delete('/api/deaths').set(auth).expect(200)).body.count).toBe(0);
+    expect(await shown()).toBe(0);
+    await count(1).expect(200);
+    expect(await shown()).toBe(1);
+  });
 });
